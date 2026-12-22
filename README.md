@@ -44,7 +44,7 @@ docker compose up -d
 docker compose ps
 ```
 
-If `docker --version`, `docker compose version`, or `docker compose up -d` fails due to missing Docker or socket permissions, arrange Docker installation/access through the VPS administrator. Do not expose port 3001 publicly; Compose binds it to `127.0.0.1`. To reach the dashboard from a workstation, create an SSH tunnel such as `ssh -L 3001:127.0.0.1:3001 immaserilaris@server1`, then open `http://127.0.0.1:3001/dashboard` and pair the server's new session. Keep the generated key and password private.
+If Docker Compose is unavailable but Podman works, use the alternative below. If neither runtime is available to this account, arrange access through the VPS administrator. Do not expose port 3001 publicly; Compose binds it to `127.0.0.1`. To reach the dashboard from a workstation, create an SSH tunnel such as `ssh -L 3001:127.0.0.1:3001 immaserilaris@server1`, then open `http://127.0.0.1:3001/dashboard` and pair the server's new session. Keep the generated key and password private.
 
 ### AlmaLinux with Podman but no Compose provider
 
