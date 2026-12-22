@@ -45,3 +45,20 @@ docker compose ps
 ```
 
 If `docker --version`, `docker compose version`, or `docker compose up -d` fails due to missing Docker or socket permissions, arrange Docker installation/access through the VPS administrator. Do not expose port 3001 publicly; Compose binds it to `127.0.0.1`. To reach the dashboard from a workstation, create an SSH tunnel such as `ssh -L 3001:127.0.0.1:3001 immaserilaris@server1`, then open `http://127.0.0.1:3001/dashboard` and pair the server's new session. Keep the generated key and password private.
+
+### AlmaLinux with Podman but no Compose provider
+
+The account's `docker` command may emulate Podman while `docker compose` fails because `podman-compose` is absent. Once the private `.env` above exists, run the single WAHA container directly from `~/waha`:
+
+```sh
+cd ~/waha
+mkdir -p .sessions
+podman run -d --name fleetcart-waha-server --restart=unless-stopped \
+  --env-file "$PWD/.env" \
+  -p 127.0.0.1:3001:3000 \
+  -v "$PWD/.sessions:/app/.sessions:Z" \
+  docker.io/devlikeapro/waha:noweb
+podman ps --filter name=fleetcart-waha-server
+```
+
+The `:Z` suffix lets the container use the private session directory on an SELinux host. The bind remains on server loopback. Rootless Podman restart after a host reboot also depends on the host's user service/linger configuration; verify it separately with the server administrator.
